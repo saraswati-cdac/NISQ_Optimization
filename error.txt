@@ -1,0 +1,51 @@
+#list of noise parameters used in this script:
+
+Single-qubit depolarizing error:
+
+Error probability: 0.02
+
+Applied to gates: ['h', 'rx', 'ry', 'rz']
+
+Two-qubit depolarizing error:
+
+Error probability: 0.05
+
+Applied to gate: ['cx']
+
+Noise model object:
+
+NoiseModel() from qiskit_aer.noise used to combine and apply these errors to the simulator backend (AerSimulator).
+These parameters simulate depolarization-type noise, which randomizes qubit states with given probabilities, representing realistic quantum hardware errors.
+
+
+#The type of optimization used here is transpilation optimization — specifically:
+
+Type: Circuit-level logical optimization (performed by Qiskit Transpiler)
+
+Level: optimization_level=3 → highest optimization level
+
+Includes: Gate cancellation, commutation analysis, basis gate conversion, and noise-aware layout mapping using the backend’s characteristics.
+
+In short:
+
+Optimization Type: Noise-aware quantum circuit transpilation (Qiskit, level 3)
+
+
+
+# The effect of optimization on time in this context:
+
+Reduced circuit depth: Optimization simplifies and restructures the circuit, lowering the number of sequential gate layers. This directly reduces execution time on hardware or simulation.
+
+Fewer gate operations: By cancelling redundant gates and choosing efficient decompositions, the circuit requires less gate execution time, which means shorter total runtime.
+
+Lower noise exposure: Since the circuit finishes faster, qubits spend less time decohering — indirectly improving fidelity and performance.
+
+
+
+#Optimization Standard Used
+
+Type: Quantum circuit transpilation optimization
+
+Library: qiskit.transpile()
+
+Level: optimization_level=3 (Highest standard in Qiskit)

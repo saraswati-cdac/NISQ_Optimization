@@ -1,0 +1,9 @@
+Metric,Value
+Original Circuit Depth,5
+Optimized Circuit Depth,5
+Execution Time (Before),0.0177 s
+Execution Time (After),0.0040 s
+State Fidelity,0.1229
+Hamming Distance,2
+KL-Divergence,0.012442
+Mean Squared Error (MSE),0.000108

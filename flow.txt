@@ -1,0 +1,35 @@
+        ┌───────────────────────┐
+        │   Input Quantum       │
+        │      Circuit          │
+        └────────────┬──────────┘
+                     ↓
+        ┌────────────────────────┐
+        │  Noise Injection Model │
+        │ (Depolarizing / etc.)  │
+        └────────────┬───────────┘
+                     ↓
+   ┌─────────────────┴──────────────────┐
+   │ Depth Optimization (Level-3 +      │
+   │ Custom H-Gate Cancellation Pass)   │
+   └─────────────────┬──────────────────┘
+                     ↓
+        ┌────────────────────────┐
+        │  Execution on Noisy    │
+        │      Simulator         │
+        └────────────┬───────────┘
+                     ↓
+        ┌────────────────────────┐
+        │ Fidelity + Distance    │
+        │ Metrics (F, KL, MSE, H)│
+        └────────────┬───────────┘
+                     ↓
+        ┌────────────────────────┐
+        │ Final Optimized Result │
+        └────────────────────────┘
+
+
+Pipeline
+
+Input Circuit → Noise Injection → Optimization → Simulation → Metrics
+                        ↑                                      ↓
+                        └──────────── Refinement Loop ─────────┘
